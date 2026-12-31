@@ -1,5 +1,15 @@
 # Changelog — Iconic Item Mancer Web
 
+## 1.1.0 — 31/12/2026
+
+- Catálogo atualizado com os compêndios do Multiverse-D616 v0.3.17: 400 poderes, 41 origens; IDs antigos preservados.
+- Godzilla Sourcebook: Burrow e Restoring Factor, com seus dados de Power/efeitos nativos; Gravity e Plasma no seletor de elementos de cada poder de Elemental Control.
+- Elemento da cópia vinculada preservado no JSON, revisão/impressão e importação; opção para herdar o elemento do portador. Plasma alerta sobre Weakness: Cadmium (não concede o traço automaticamente via equipamento na v0.3.17).
+- Pré-requisitos e automações do catálogo atualizados (incluindo Lightning Actions e as correções de Rank).
+- Rascunhos, coleção, restrições, propriedades especiais, Power Value e tema preservados. Cópias personalizadas de itens importados não são substituídas pelo catálogo novo.
+- Metadados de exportação e cabeçalho atualizados para v0.3.17; versionamento do carregamento de dados.
+- 25 testes automatizados aprovados. Módulo Foundry v2.0.8 não modificado.
+
 ## 1.0.1 — 29/10/2026
 
 - Aparência alinhada ao Charactermancer Site v0.0.21, usando as mesmas folhas de estilo de referência.

@@ -130,7 +130,7 @@
     "name": "Alien: Skrull",
     "type": "origin",
     "system": {
-      "description": "O personagem é um membro dos Skrulls, uma raça humanoide reptiliana de metamorfos que formou o Império interestelar Skrull. Em sua forma natural, eles têm pele verde, olhos vermelhos ou verdes, orelhas pontudas e queixos franzidos. Eles surgiram do planeta Skrullos na Galáxia de Andrômeda. Os Skrulls originais não podiam se metamorfosear, mas os Celestiais fizeram experiências com eles para formar os Skrulls Eternos e os Skrulls Deviantes, assim como fizeram com os humanos na Terra. Os Skrulls Deviantes se tornaram a forma dominante da espécie, levando os originais à extinção.",
+      "description": "<p>O personagem é um membro dos Skrulls, uma raça humanoide reptiliana de metamorfos que formou o Império interestelar Skrull. Em sua forma natural, eles têm pele verde, olhos vermelhos ou verdes, orelhas pontudas e queixos franzidos. Eles surgiram do planeta Skrullos na Galáxia de Andrômeda. Os Skrulls originais não podiam se metamorfosear, mas os Celestiais fizeram experiências com eles para formar os Skrulls Eternos e os Skrulls Deviantes, assim como fizeram com os humanos na Terra. Os Skrulls Deviantes se tornaram a forma dominante da espécie, levando os originais à extinção.</p>",
       "examples": "Hulkling (meio Skrull e meio Kree), Lyja, Super-Skrull (Kl'rt)."
     }
   },
@@ -274,7 +274,7 @@
     "name": "Alien: Kree",
     "type": "origin",
     "system": {
-      "description": "O personagem é um membro dos Kree, uma raça humanoide do planeta Hala que formou o Império interestelar Kree na região do espaço conhecida como a Grande Nuvem de Magalhães. Eles se assemelham a humanos, mas são mais fortes e resistentes. Muitos deles têm pele azul, mas um bom número deles tem pele rosada. O ar em Hala tem muito mais nitrogênio, e os Kree que são criados nele (ou em algo semelhante) têm dificuldade em respirar o ar da Terra.",
+      "description": "<p>O personagem é um membro dos Kree, uma raça humanoide do planeta Hala que formou o Império interestelar Kree na região do espaço conhecida como a Grande Nuvem de Magalhães. Eles se assemelham a humanos, mas são mais fortes e resistentes. Muitos deles têm pele azul, mas um bom número deles tem pele rosada. O ar em Hala tem muito mais nitrogênio, e os Kree que são criados nele (ou em algo semelhante) têm dificuldade em respirar o ar da Terra.</p>",
       "examples": "Capitão Marvel (Mar-Vell), Hulkling (meio Skrull e meio Kree), Magnitron (Yon-Rogg), Ronan, o Acusador."
     }
   },
@@ -283,7 +283,7 @@
     "name": "Alien: Brood",
     "type": "origin",
     "system": {
-      "description": "O personagem é um membro da Ninhada, uma das espécies alienígenas mais temidas da galáxia. A Ninhada são criaturas insetoides supervisionadas por Rainhas da Ninhada que servem à Imperatriz da Ninhada. A Imperatriz governa toda a população da Ninhada através de uma mente coletiva que se estende por todo o universo. Apenas as Rainhas da Ninhada (incluindo a Imperatriz) podem implantar um embrião da Ninhada em criaturas de outras espécies, que é como a Ninhada se reproduz. As Rainhas preferem implantar embriões em um hospedeiro inconsciente para evitar que o hospedeiro saiba sobre isso. Elas geralmente envenenam o hospedeiro com seu ferrão da cauda e esperam que ele caia antes de implantar o embrião, o que neutraliza o veneno. Se um personagem for totalmente dominado por um embrião da Ninhada implantado nele, ele automaticamente ganha essa origem, junto com a característica Origem Extraordinária.",
+      "description": "<p>O personagem é um membro da Ninhada, uma das espécies alienígenas mais temidas da galáxia. A Ninhada são criaturas insetoides supervisionadas por Rainhas da Ninhada que servem à Imperatriz da Ninhada. A Imperatriz governa toda a população da Ninhada através de uma mente coletiva que se estende por todo o universo. Apenas as Rainhas da Ninhada (incluindo a Imperatriz) podem implantar um embrião da Ninhada em criaturas de outras espécies, que é como a Ninhada se reproduz. As Rainhas preferem implantar embriões em um hospedeiro inconsciente para evitar que o hospedeiro saiba sobre isso. Elas geralmente envenenam o hospedeiro com seu ferrão da cauda e esperam que ele caia antes de implantar o embrião, o que neutraliza o veneno. Se um personagem for totalmente dominado por um embrião da Ninhada implantado nele, ele automaticamente ganha essa origem, junto com a característica Origem Extraordinária.</p>",
       "examples": "Ninhada, Zangão da Ninhada, Rainha da Ninhada, Imperatriz da Ninhada."
     }
   },
@@ -357,6 +357,15 @@
     "system": {
       "description": "O personagem consegue acessar o Power Cosmic, a força por trás do cosmos inteiro. Frequentemente esse poder é concedido por um personagem Rank X, como Galactus faz com seus arautos.",
       "examples": "Firelord, Nova (Frankie Raye), Terrax, Victorious"
+    }
+  },
+  {
+    "_id": "YcgwAM2mlBlGBF3i",
+    "name": "Animal",
+    "type": "origin",
+    "system": {
+      "description": "<p>O personagem é um animal<br><br>Examples: Jeff the Land Shark, Redwing, Tippy-Toe</p><p>Possible Tags: Amphibious, Extreme Appearance, Hounded</p><p>Possible Traits: Berserker, Big, Bloodthirsty, Breathe Different, Enhanced Physique, Free</p><p>Running, Hive Mind, Signature Attack, Situational Awareness, Small, Sneaky, Unusual Size</p><p>Possible Occupation: Outsider</p><p>Possible Powers: Additional Limbs, Animal Communication, Brawling, Crushing Grip, Environmental Protection, Evasion, Flexible Bones 1, Flight 1, Heightened Senses 1, Hit & Run, Jump 1, Mighty 1, Slip Free, Speed Run, Speed Swim, Spider-Dodge, Sturdy 1, Vicious Attack.</p>",
+      "examples": ""
     }
   }
 ]

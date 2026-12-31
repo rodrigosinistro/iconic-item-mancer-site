@@ -2,6 +2,32 @@
 export const VERSION = '2.0.8';
 export const MODULE_ID = 'iconic-item-mancer';
 export const SYSTEM_ID = 'multiverse-d616';
+// Exact keys/labels of MULTIVERSE_D616.elements from system v0.3.17.
+export const ELEMENTS = Object.freeze({
+  plants:'Plants', air:'Air', earth:'Earth', electricity:'Electricity',
+  energy:'Energy', fire:'Fire', force:'Force', hellfire:'Hellfire', ice:'Ice',
+  iron:'Iron', sound:'Sound', water:'Water', toxin:'Toxin', chemical:'Chemical',
+  swarm:'Swarm', gravity:'Gravity', plasma:'Plasma'
+});
+export const isElementalPower = power => (power?.source?.system?.powerSet ?? power?.powerSet ?? power?.system?.powerSet)==='Elemental Control';
+export const isElementChoice = value => value==='' || (typeof value==='string' && Object.hasOwn(ELEMENTS,value));
+export function powerElement(draft,power){
+  if(!isElementalPower(power))return '';
+  if(Object.hasOwn(draft.powerElements||{},power.uuid) && isElementChoice(draft.powerElements[power.uuid])) return draft.powerElements[power.uuid];
+  return String(power.source?.system?.element ?? power.system?.element ?? '');
+}
+export const powerElementLabel = (draft,power) => {
+  const value=powerElement(draft,power);
+  return Object.hasOwn(ELEMENTS,value)?ELEMENTS[value]:value;
+};
+export const powerDisplayName = (draft,power) => {
+  const label=powerElementLabel(draft,power);
+  return label ? `${power.name} (${label})` : power.name;
+};
+// The actor's innate Plasma power hook does not inspect attached Power snapshots.
+// Keep the rule visible, but don't insert a trait onto an equipment document.
+export const PLASMA_NOTICE='Plasma: a Weakness: Cadmium do portador deve ser conferida pelo Narrador. No D616 v0.3.17, o traço automático de Plasma verifica poderes próprios do personagem, não cópias vinculadas a equipamentos.';
+
 export const RESTRICTION_CATEGORIES = [
   {id:'access',label:'Acesso',original:'Access'},
   {id:'challenging',label:'Desafiadora',original:'Challenging'},
@@ -32,7 +58,7 @@ export function formatRestrictionParts(id, parts) {
 export function defaultDraft() {
   return {
     name:'', description:'', image:'', itemType:'weapon', originUuid:'',
-    restrictions:[], narratorOverride:false, regularPowerUuids:[], specialPowerIds:[],
+    restrictions:[], narratorOverride:false, regularPowerUuids:[], specialPowerIds:[], powerElements:{},
     specialConfig:{damageSwitch:'focus',effectOptions:'',negatiteMode:'penetration',reducedFocusTarget:'',stackableTarget:''},
     reliance:{type:'none',affected:''},
     weaponDetails:{primaryMode:'mle',activeMode:'mle',meleeRange:'Reach',agilityRange:'5',meleeDamageMultiplierBonus:0,agilityDamageMultiplierBonus:0,damageType:'health'}
@@ -122,6 +148,7 @@ export function validateDraft(draft,catalog) {
     if (!selection.restrictions.some(r=>r.category==='unattached') && !selection.restrictions.some(r=>r.id==='access-power' && /healing\s*factor/i.test(String(r.value))))
       warnings.push('Adamantium: sem Unattached, verifique a exigência de Healing Factor do portador.');
   }
+  if (selection.powers.some(p=>isElementalPower(p)&&powerElement(draft,p)==='plasma')) warnings.push(PLASMA_NOTICE);
   if (selection.specials.some(p=>p.id==='uru') && !/asgard/i.test(selection.origin?.name||''))
     warnings.push('Uru normalmente está associado à origem Mythic: Asgardian.');
   if (draft.itemType==='weapon') {

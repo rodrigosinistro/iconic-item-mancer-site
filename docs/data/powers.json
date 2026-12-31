@@ -215,7 +215,7 @@
     "_id": "1ycusmN5ecRx7o5c",
     "name": "Command Animal",
     "type": "power",
-    "img": "systems/multiverse-d616/icons/super-powers.svg",
+    "img": "systems/multiverse-d616/icons/animal-control-tiger.png",
     "system": {
       "description": "<p>O personagem pode dar ordens a um animal.</p>",
       "quantity": 1,
@@ -375,8 +375,7 @@
       "numbered": 0,
       "attackRange": 0,
       "attackMultiplier": 0,
-      "isElemental": false,
-      "powerCheck": true
+      "isElemental": false
     },
     "effects": [],
     "flags": {
@@ -491,45 +490,50 @@
         "name": "sizeUp",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.2jcIdwe70jBOLfL3",
         "_id": "86a0562a3464b7c1",
-        "changes": [
-          {
-            "key": "system.abilities.mle.damageMultiplier",
-            "mode": 4,
-            "value": "1",
-            "priority": null
-          },
-          {
-            "key": "system.abilities.mle.noncom",
-            "mode": 4,
-            "value": "1",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.abilities.mle.damageMultiplier",
+              "value": 1,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            },
+            {
+              "key": "system.abilities.mle.noncom",
+              "value": 1,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -569,45 +573,50 @@
         "name": "Swim speed times rank",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.2w1akyvVeKByYxYM",
         "_id": "5804dbf481164dcc",
-        "changes": [
-          {
-            "key": "system.movement.swim.calc",
-            "mode": 5,
-            "value": "rank-swim",
-            "priority": null
-          },
-          {
-            "key": "system.movement.swim.noncomFactor",
-            "value": "3",
-            "mode": 4,
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.movement.swim.calc",
+              "value": "rank-swim",
+              "priority": null,
+              "type": "override",
+              "phase": "initial"
+            },
+            {
+              "key": "system.movement.swim.noncomFactor",
+              "value": 3,
+              "type": "upgrade",
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -800,8 +809,8 @@
       "range": "",
       "cost": "5 Focus",
       "effect": "O personagem faz um teste de Melee e compara contra a defesa de Melee de todos os inimigos ao seu alcance. Se o ataque for um sucesso, o inimigo sofre metade do dano normal. Em caso de sucesso Fantástico, o inimigo sofre o dano completo e ainda sofre o efeito especial da arma.",
-      "ability": "agl",
-      "attackTarget": "agl",
+      "ability": "mle",
+      "attackTarget": "mle",
       "attackKind": "close",
       "attack": true,
       "damageType": "health",
@@ -1172,39 +1181,43 @@
         "name": "Health Damage Reduction 2",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.5a1NiKj7riqEuMlH",
         "_id": "a0299651f0c224d1",
-        "changes": [
-          {
-            "key": "system.healthDamageReduction",
-            "mode": 4,
-            "value": "2",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": false,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.healthDamageReduction",
+              "value": 2,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -1588,45 +1601,50 @@
         "name": "jump at run speed",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.7FP7kE6VVzbJYeCy",
         "_id": "855c7c8892023ff4",
-        "changes": [
-          {
-            "key": "system.movement.jump.active",
-            "mode": 5,
-            "value": "true",
-            "priority": null
-          },
-          {
-            "key": "system.movement.jump.calc",
-            "mode": 5,
-            "value": "runspeed",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.movement.jump.active",
+              "value": true,
+              "priority": null,
+              "type": "override",
+              "phase": "initial"
+            },
+            {
+              "key": "system.movement.jump.calc",
+              "value": "runspeed",
+              "priority": null,
+              "type": "override",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -2162,45 +2180,50 @@
         "name": "physical edge",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.909yho4GgMb4QRlE",
         "_id": "a6eaf872deb07f00",
-        "changes": [
-          {
-            "key": "system.abilities.agl.edge",
-            "mode": 2,
-            "value": "1",
-            "priority": null
-          },
-          {
-            "key": "system.abilities.mle.edge",
-            "mode": 2,
-            "value": "1",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.abilities.agl.edge",
+              "value": 1,
+              "priority": null,
+              "type": "add",
+              "phase": "initial"
+            },
+            {
+              "key": "system.abilities.mle.edge",
+              "value": 1,
+              "priority": null,
+              "type": "add",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -2251,7 +2274,7 @@
     "system": {
       "description": "O personagem transforma dano em poder.",
       "powerSet": "Basic",
-      "prerequisites": "",
+      "prerequisites": "Rank 4",
       "action": "Reaction",
       "trigger": "O personagem sofre dano em Health.",
       "duration": "Instant",
@@ -2675,39 +2698,43 @@
         "name": "Health Damage Reduction 1",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.BSwvmn7hr3cMkOJA",
         "_id": "96ae1d4e6e1faf99",
-        "changes": [
-          {
-            "key": "system.healthDamageReduction",
-            "mode": 4,
-            "value": "1",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.healthDamageReduction",
+              "value": 1,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -2854,45 +2881,50 @@
         "name": "Logic Damage Multiplier +4",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.BoVI1rgKdF3yztsf",
         "_id": "97e339faf1d56611",
-        "changes": [
-          {
-            "key": "system.abilities.log.damageMultiplier",
-            "mode": 4,
-            "value": "4",
-            "priority": null
-          },
-          {
-            "key": "system.abilities.log.noncom",
-            "mode": 4,
-            "value": "4",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.abilities.log.damageMultiplier",
+              "value": 4,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            },
+            {
+              "key": "system.abilities.log.noncom",
+              "value": 4,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -3213,45 +3245,50 @@
         "name": "Ego Ability Modifiers +1",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.DJXEOEEiYV7HT5Xa",
         "_id": "b9c4bffb004a2166",
-        "changes": [
-          {
-            "key": "system.abilities.ego.damageMultiplier",
-            "mode": 4,
-            "value": "1",
-            "priority": null
-          },
-          {
-            "key": "system.abilities.ego.noncom",
-            "mode": 4,
-            "value": "1",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.abilities.ego.damageMultiplier",
+              "value": 1,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            },
+            {
+              "key": "system.abilities.ego.noncom",
+              "value": 1,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -3427,45 +3464,50 @@
         "name": "sizeUp 4",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.EXNGCYscdDNqIEzl",
         "_id": "a9ec50b1aa55b246",
-        "changes": [
-          {
-            "key": "system.abilities.mle.damageMultiplier",
-            "mode": 4,
-            "value": "4",
-            "priority": null
-          },
-          {
-            "key": "system.abilities.mle.noncom",
-            "mode": 4,
-            "value": "4",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.abilities.mle.damageMultiplier",
+              "value": 4,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            },
+            {
+              "key": "system.abilities.mle.noncom",
+              "value": 4,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -3649,7 +3691,7 @@
     "_id": "F5PjQ5OkbvVkzJax",
     "name": "Call Animal 3",
     "type": "power",
-    "img": "systems/multiverse-d616/icons/super-powers.svg",
+    "img": "systems/multiverse-d616/icons/animal-control-tiger.png",
     "system": {
       "description": "<p>O personagem pode invocar uma criatura poderosa para lutar ao seu lado.</p>",
       "quantity": 1,
@@ -3850,39 +3892,43 @@
         "name": "Health Damage Reduction 3",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.GF7lJpFuhHF2EpRS",
         "_id": "fdb34b4da1924355",
-        "changes": [
-          {
-            "key": "system.healthDamageReduction",
-            "mode": 4,
-            "value": "3",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": false,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.healthDamageReduction",
+              "value": 3,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -4307,45 +4353,50 @@
         "name": "physical edge",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.InUekWyvSZpy4TCE",
         "_id": "8a6fd587a0e59998",
-        "changes": [
-          {
-            "key": "system.attributes.init.edge",
-            "mode": 5,
-            "value": "true",
-            "priority": null
-          },
-          {
-            "key": "system.abilities.agl.defense",
-            "mode": 2,
-            "value": "2",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.attributes.init.edge",
+              "value": true,
+              "priority": null,
+              "type": "override",
+              "phase": "initial"
+            },
+            {
+              "key": "system.abilities.agl.defense",
+              "value": 2,
+              "priority": null,
+              "type": "add",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -4525,45 +4576,50 @@
         "name": "physical edge",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.JMmHEYPPqXfKkwlB",
         "_id": "855c7c8892023ff4",
-        "changes": [
-          {
-            "key": "system.movement.jump.active",
-            "mode": 5,
-            "value": "true",
-            "priority": null
-          },
-          {
-            "key": "system.movement.jump.calc",
-            "mode": 5,
-            "value": "runspeed",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.movement.jump.active",
+              "value": true,
+              "priority": null,
+              "type": "override",
+              "phase": "initial"
+            },
+            {
+              "key": "system.movement.jump.calc",
+              "value": "runspeed",
+              "priority": null,
+              "type": "override",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -4780,39 +4836,43 @@
         "name": "Redução de Dano em Focus 3",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.JzAWnye5xj2y98y1",
         "_id": "42d82ec450c04861",
-        "changes": [
-          {
-            "key": "system.focusDamageReduction",
-            "mode": 4,
-            "value": "3",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.focusDamageReduction",
+              "value": 3,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -5097,45 +5157,50 @@
         "name": "Sharpshooter",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.KleJpemhmxJs6r7b",
         "_id": "ac44900711fa6e27",
-        "changes": [
-          {
-            "key": "system.abilities.agl.damageMultiplier",
-            "mode": 4,
-            "value": "2",
-            "priority": null
-          },
-          {
-            "key": "system.abilities.agl.noncom",
-            "mode": 4,
-            "value": "2",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.abilities.agl.damageMultiplier",
+              "value": 2,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            },
+            {
+              "key": "system.abilities.agl.noncom",
+              "value": 2,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -5277,39 +5342,43 @@
         "name": "Health Damage Reduction 4",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.LYbCFkz7lIQNPEGX",
         "_id": "36c021ad96074b8d",
-        "changes": [
-          {
-            "key": "system.healthDamageReduction",
-            "mode": 4,
-            "value": "4",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.healthDamageReduction",
+              "value": 4,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -5504,7 +5573,7 @@
     "system": {
       "description": "<p>O personagem recorre à sua força interior para se curar.</p>",
       "powerSet": "Shield Bearer",
-      "prerequisites": "",
+      "prerequisites": "Rank 2",
       "action": "Standart",
       "trigger": "",
       "duration": "Instant",
@@ -5628,45 +5697,50 @@
         "name": "Ego Ability Modifiers +4",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.NHFzyWIjdD24fZ1Q",
         "_id": "857033105dfa1946",
-        "changes": [
-          {
-            "key": "system.abilities.ego.damageMultiplier",
-            "mode": 4,
-            "value": "4",
-            "priority": null
-          },
-          {
-            "key": "system.abilities.ego.noncom",
-            "mode": 4,
-            "value": "4",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.abilities.ego.damageMultiplier",
+              "value": 4,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            },
+            {
+              "key": "system.abilities.ego.noncom",
+              "value": 4,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -5688,7 +5762,7 @@
       "action": "Standard",
       "trigger": "",
       "duration": "Concentração",
-      "range": "Alcance",
+      "range": "Reach",
       "cost": "5 Focus",
       "effect": "O personagem pode eliminar os efeitos de um alvo que perdeu todo o seu Focus. Em vez de se tornar desmoralizado, o alvo pode funcionar normalmente sem ter dificuldades em todas as suas ações devido à falta de Focus. No entanto, ele não pode gastar mais Focus e ainda pode ser quebrado. Uma vez que o poder entra em efeito, o alvo não precisa permanecer dentro do alcance do personagem. Quando o efeito termina, se o alvo tiver 0 de Focus ou menos, ele se torna desmoralizado. Se o Focus do alvo subir acima de 0 em qualquer momento, este poder termina automaticamente.",
       "quantity": 1,
@@ -6294,39 +6368,43 @@
         "name": "Health Damage Reduction 1",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.P7n1zCUzTaosWBS1",
         "_id": "88ddbaf40c7ed97b",
-        "changes": [
-          {
-            "key": "system.healthDamageReduction",
-            "mode": 4,
-            "value": "1",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.healthDamageReduction",
+              "value": 1,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -6471,45 +6549,50 @@
         "name": "Ace Shot",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.PGSginCgCb9Jh5ev",
         "_id": "af0e66ce9d016c9c",
-        "changes": [
-          {
-            "key": "system.abilities.agl.damageMultiplier",
-            "mode": 4,
-            "value": "1",
-            "priority": null
-          },
-          {
-            "key": "system.abilities.agl.noncom",
-            "mode": 4,
-            "value": "1",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.abilities.agl.damageMultiplier",
+              "value": 1,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            },
+            {
+              "key": "system.abilities.agl.noncom",
+              "value": 1,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -6629,7 +6712,7 @@
     "system": {
       "description": "<p>O personagem recorre à sua força interior para se curar.</p>",
       "powerSet": "Martial Arts",
-      "prerequisites": "",
+      "prerequisites": "Rank 2",
       "action": "Standard",
       "trigger": "",
       "duration": "Instant",
@@ -6796,45 +6879,50 @@
         "name": "Logic Ability Modifiers +1",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.QMYbS40FNhofS1D0",
         "_id": "9a49ba6b895adf17",
-        "changes": [
-          {
-            "key": "system.abilities.log.damageMultiplier",
-            "mode": 4,
-            "value": "1",
-            "priority": null
-          },
-          {
-            "key": "system.abilities.log.noncom",
-            "mode": 4,
-            "value": "1",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.abilities.log.damageMultiplier",
+              "value": 1,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            },
+            {
+              "key": "system.abilities.log.noncom",
+              "value": 1,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -7008,83 +7096,92 @@
         "name": "Health Damage Reduction 3",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.R128rlNSkXlJSpx4",
         "_id": "0f2bcd3cbc2644a3",
-        "changes": [
-          {
-            "key": "system.healthDamageReduction",
-            "mode": 4,
-            "value": "3",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": false,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.healthDamageReduction",
+              "value": 3,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       },
       {
         "name": "Glide at run speed times rank",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.R128rlNSkXlJSpx4",
         "_id": "e44701e6257846ae",
-        "changes": [
-          {
-            "key": "system.movement.glide.active",
-            "mode": 5,
-            "value": "true",
-            "priority": null
-          },
-          {
-            "key": "system.movement.glide.calc",
-            "value": "run-double",
-            "mode": 5,
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": false,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.movement.glide.active",
+              "value": true,
+              "priority": null,
+              "type": "override",
+              "phase": "initial"
+            },
+            {
+              "key": "system.movement.glide.calc",
+              "value": "run-double",
+              "type": "override",
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -7124,39 +7221,43 @@
         "name": "Health Damage Reduction 1",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.RBtcoWM0U10doVoW",
         "_id": "ae24bac5a7950110",
-        "changes": [
-          {
-            "key": "system.healthDamageReduction",
-            "mode": 4,
-            "value": "1",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.healthDamageReduction",
+              "value": 1,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -7236,45 +7337,50 @@
         "name": "Run speed times rank",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.RF4L6FVzbxDyPJRY",
         "_id": "dfbfa6c746da4fd9",
-        "changes": [
-          {
-            "key": "system.movement.run.calc",
-            "mode": 5,
-            "value": "rank",
-            "priority": null
-          },
-          {
-            "key": "system.movement.run.noncomFactor",
-            "mode": 4,
-            "value": "50",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.movement.run.calc",
+              "value": "rank",
+              "priority": null,
+              "type": "override",
+              "phase": "initial"
+            },
+            {
+              "key": "system.movement.run.noncomFactor",
+              "value": 50,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -7683,27 +7789,31 @@
         "flags": {},
         "type": "base",
         "sort": 0,
-        "changes": [
-          {
-            "key": "system.movement.jump.active",
-            "value": "true",
-            "mode": 5,
-            "priority": null
-          },
-          {
-            "key": "system.movement.jump.calc",
-            "value": "rank",
-            "mode": 5,
-            "priority": null
-          },
-          {
-            "key": "system.movement.jump.noncomFactor",
-            "value": "50",
-            "mode": 4,
-            "priority": null
-          }
-        ],
-        "system": {}
+        "system": {
+          "changes": [
+            {
+              "key": "system.movement.jump.active",
+              "value": true,
+              "type": "override",
+              "phase": "initial",
+              "priority": null
+            },
+            {
+              "key": "system.movement.jump.calc",
+              "value": "rank",
+              "type": "override",
+              "phase": "initial",
+              "priority": null
+            },
+            {
+              "key": "system.movement.jump.noncomFactor",
+              "value": 50,
+              "type": "upgrade",
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        }
       }
     ],
     "flags": {
@@ -7776,77 +7886,85 @@
         "name": "Double Run Speed",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.TECXR5BEZFzL5Tmo",
         "_id": "2de0ec2e33f44ed7",
-        "changes": [
-          {
-            "key": "system.movement.run.calc",
-            "value": "double",
-            "mode": 5,
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.movement.run.calc",
+              "value": "double",
+              "type": "override",
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       },
       {
         "name": "Double Climb Speed",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.TECXR5BEZFzL5Tmo",
         "_id": "a63fb94513a84abc",
-        "changes": [
-          {
-            "key": "system.movement.climb.calc",
-            "value": "double-climb",
-            "mode": 5,
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.movement.climb.calc",
+              "value": "double-climb",
+              "type": "override",
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -7886,45 +8004,50 @@
         "name": "sizeUp 3",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.TLVyh39jd2cunceY",
         "_id": "a426ef7a29976298",
-        "changes": [
-          {
-            "key": "system.abilities.mle.damageMultiplier",
-            "mode": 4,
-            "value": "3",
-            "priority": null
-          },
-          {
-            "key": "system.abilities.mle.noncom",
-            "mode": 4,
-            "value": "3",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.abilities.mle.damageMultiplier",
+              "value": 3,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            },
+            {
+              "key": "system.abilities.mle.noncom",
+              "value": 3,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -8068,39 +8191,43 @@
         "name": "Reach x10",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.U05Ab1iyXVoqifyw",
         "_id": "8e970b1af8c05839",
-        "changes": [
-          {
-            "key": "system.reachFactor",
-            "mode": 4,
-            "value": "10",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.reachFactor",
+              "value": 10,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -8413,45 +8540,50 @@
         "name": "Ego Ability Modifiers +3",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.UheHIZDWRzg9fHF4",
         "_id": "b98e646f5e4f05f0",
-        "changes": [
-          {
-            "key": "system.abilities.ego.damageMultiplier",
-            "mode": 4,
-            "value": "3",
-            "priority": null
-          },
-          {
-            "key": "system.abilities.ego.noncom",
-            "mode": 4,
-            "value": "3",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.abilities.ego.damageMultiplier",
+              "value": 3,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            },
+            {
+              "key": "system.abilities.ego.noncom",
+              "value": 3,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -8560,39 +8692,43 @@
         "name": "Reach x4",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.UxgMUMU0XKHyujjv",
         "_id": "bea1573f91f7ac3a",
-        "changes": [
-          {
-            "key": "system.reachFactor",
-            "mode": 4,
-            "value": "4",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.reachFactor",
+              "value": 4,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -8632,39 +8768,43 @@
         "name": "Health Damage Reduction 3",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.V0U97kSFgUq7CHgz",
         "_id": "92108c2699a34021",
-        "changes": [
-          {
-            "key": "system.healthDamageReduction",
-            "mode": 4,
-            "value": "3",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.healthDamageReduction",
+              "value": 3,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -8956,27 +9096,31 @@
         "flags": {},
         "type": "base",
         "sort": 0,
-        "changes": [
-          {
-            "key": "system.movement.jump.active",
-            "value": "true",
-            "mode": 5,
-            "priority": null
-          },
-          {
-            "key": "system.movement.jump.calc",
-            "value": "rank",
-            "mode": 5,
-            "priority": null
-          },
-          {
-            "key": "system.movement.jump.noncomFactor",
-            "value": "3",
-            "mode": 4,
-            "priority": null
-          }
-        ],
-        "system": {}
+        "system": {
+          "changes": [
+            {
+              "key": "system.movement.jump.active",
+              "value": true,
+              "type": "override",
+              "phase": "initial",
+              "priority": null
+            },
+            {
+              "key": "system.movement.jump.calc",
+              "value": "rank",
+              "type": "override",
+              "phase": "initial",
+              "priority": null
+            },
+            {
+              "key": "system.movement.jump.noncomFactor",
+              "value": 3,
+              "type": "upgrade",
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        }
       }
     ],
     "flags": {
@@ -9278,27 +9422,31 @@
         "flags": {},
         "type": "base",
         "sort": 0,
-        "changes": [
-          {
-            "key": "system.movement.jump.active",
-            "value": "true",
-            "mode": 5,
-            "priority": null
-          },
-          {
-            "key": "system.movement.jump.calc",
-            "value": "rank",
-            "mode": 5,
-            "priority": null
-          },
-          {
-            "key": "system.movement.jump.noncomFactor",
-            "value": "50",
-            "mode": 4,
-            "priority": null
-          }
-        ],
-        "system": {}
+        "system": {
+          "changes": [
+            {
+              "key": "system.movement.jump.active",
+              "value": true,
+              "type": "override",
+              "phase": "initial",
+              "priority": null
+            },
+            {
+              "key": "system.movement.jump.calc",
+              "value": "rank",
+              "type": "override",
+              "phase": "initial",
+              "priority": null
+            },
+            {
+              "key": "system.movement.jump.noncomFactor",
+              "value": 50,
+              "type": "upgrade",
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        }
       }
     ],
     "flags": {
@@ -9579,45 +9727,50 @@
         "name": "Logic Damage Multiplier +2",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.Zae5MjyYaVokGTn4",
         "_id": "855f5f7a52b8e0fd",
-        "changes": [
-          {
-            "key": "system.abilities.log.damageMultiplier",
-            "mode": 4,
-            "value": "2",
-            "priority": null
-          },
-          {
-            "key": "system.abilities.log.noncom",
-            "mode": 4,
-            "value": "2",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.abilities.log.damageMultiplier",
+              "value": 2,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            },
+            {
+              "key": "system.abilities.log.noncom",
+              "value": 2,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -9913,7 +10066,7 @@
     "system": {
       "description": "<p>O personagem pode atacar em supervelocidade.</p>",
       "powerSet": "Super-Speed",
-      "prerequisites": "",
+      "prerequisites": "Rank 2",
       "action": "",
       "trigger": "",
       "duration": "Permanente",
@@ -9938,39 +10091,43 @@
         "name": "melee edge",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.aJk0RuuAOQjkSWW7",
         "_id": "a6c22c4d01b95c70",
-        "changes": [
-          {
-            "key": "system.abilities.mle.edge",
-            "mode": 2,
-            "value": "1",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.abilities.mle.edge",
+              "value": 1,
+              "priority": null,
+              "type": "add",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -10049,39 +10206,43 @@
         "name": "Health Damage Reduction 4",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.aXtJVLJTC69Hk3Hb",
         "_id": "4d30dd52335b4e0a",
-        "changes": [
-          {
-            "key": "system.healthDamageReduction",
-            "mode": 4,
-            "value": "4",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": false,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.healthDamageReduction",
+              "value": 4,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -10300,45 +10461,50 @@
         "name": "sizeUp 2",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.b0XDPnQWiTLz4HPz",
         "_id": "a35fd80b6b2cca2c",
-        "changes": [
-          {
-            "key": "system.abilities.mle.damageMultiplier",
-            "mode": 4,
-            "value": "2",
-            "priority": null
-          },
-          {
-            "key": "system.abilities.mle.noncom",
-            "mode": 4,
-            "value": "2",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.abilities.mle.damageMultiplier",
+              "value": 2,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            },
+            {
+              "key": "system.abilities.mle.noncom",
+              "value": 2,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -10567,27 +10733,31 @@
         "flags": {},
         "type": "base",
         "sort": 0,
-        "changes": [
-          {
-            "key": "system.movement.jump.active",
-            "value": "true",
-            "mode": 5,
-            "priority": null
-          },
-          {
-            "key": "system.movement.jump.calc",
-            "value": "rank",
-            "mode": 5,
-            "priority": null
-          },
-          {
-            "key": "system.movement.jump.noncomFactor",
-            "value": "3",
-            "mode": 4,
-            "priority": null
-          }
-        ],
-        "system": {}
+        "system": {
+          "changes": [
+            {
+              "key": "system.movement.jump.active",
+              "value": true,
+              "type": "override",
+              "phase": "initial",
+              "priority": null
+            },
+            {
+              "key": "system.movement.jump.calc",
+              "value": "rank",
+              "type": "override",
+              "phase": "initial",
+              "priority": null
+            },
+            {
+              "key": "system.movement.jump.noncomFactor",
+              "value": 3,
+              "type": "upgrade",
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        }
       }
     ],
     "flags": {
@@ -10672,7 +10842,7 @@
     "_id": "cNxBDdSLzFtHsv3H",
     "name": "Call Animal 1",
     "type": "power",
-    "img": "systems/multiverse-d616/icons/super-powers.svg",
+    "img": "systems/multiverse-d616/icons/animal-control-tiger.png",
     "system": {
       "description": "<p>O personagem pode chamar um animal para perto de si.</p>",
       "quantity": 1,
@@ -11135,7 +11305,7 @@
       "duration": "Concentration",
       "range": "",
       "cost": "",
-      "effect": "O personagem pode se comunicar telepaticamente com uma pessoa por vez, e deve já ter encontrado ou visto essa pessoa antes. A comunicação pode ser verbal, visual ou até mais complexa, como transmitir informações de localização. Não há limite de distância para a comunicação, desde que o personagem e o alvo estejam na mesma dimensão. Se a outra pessoa não quiser falar com o personagem, pode automaticamente bloqueá-lo. Para forçar o vínculo telepático, o personagem pode fazer um teste de Logic contra a defesa de Vigilance do alvo. Em caso de falha, o personagem não pode tentar se comunicar com o alvo dessa forma pelo resto do dia. Em caso de sucesso, pode se comunicar com o alvo por um turno. Em um sucesso Fantástico, o alvo não pode bloquear o personagem pelo resto do dia.",
+      "effect": "O personagem pode se comunicar telepaticamente com uma pessoa por vez, e deve já ter encontrado ou visto essa pessoa antes. A comunicação pode ser verbal, visual ou até mais complexa, como transmitir informações de localização. Não há limite de distância para a comunicação, desde que o personagem e o alvo estejam na mesma dimensão. Se a outra pessoa não quiser falar com o personagem, pode automaticamente bloqueá-lo. Para forçar o vínculo telepático, o personagem pode fazer um teste de Logic contra a defesa de Vigilance do alvo. Em caso de falha, o personagem não pode tentar se comunicar com o alvo dessa forma pelo resto do dia. Em caso de sucesso, o vínculo telepático permanece ativo enquanto o personagem mantiver a concentração. Em um sucesso Fantástico, o alvo não pode bloquear o personagem pelo resto do dia.",
       "quantity": 1,
       "ability": "",
       "attack": false,
@@ -11289,51 +11459,64 @@
         "name": "Flight speed 2",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.fXqNhRTCpKGO9qyx",
         "_id": "91c6c00c1d209c8a",
-        "changes": [
-          {
-            "key": "system.movement.flight.active",
-            "mode": 5,
-            "value": "true",
-            "priority": null
-          },
-          {
-            "key": "system.movement.flight.calc",
-            "mode": 5,
-            "value": "rank",
-            "priority": null
-          },
-          {
-            "key": "system.movement.flight.noncomFactor",
-            "mode": 4,
-            "value": "50",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.movement.flight.active",
+              "value": true,
+              "priority": null,
+              "type": "override",
+              "phase": "initial"
+            },
+            {
+              "key": "system.movement.flight.calc",
+              "value": "runspeed",
+              "priority": null,
+              "type": "override",
+              "phase": "initial"
+            },
+            {
+              "key": "system.movement.flight.calc",
+              "value": "rank",
+              "priority": null,
+              "type": "override",
+              "phase": "initial"
+            },
+            {
+              "key": "system.movement.flight.noncomFactor",
+              "value": 50,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -11589,45 +11772,50 @@
         "name": "Run speed times rank",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.gTqTm1ILivaMthLW",
         "_id": "b9fecdc926e94f67",
-        "changes": [
-          {
-            "key": "system.movement.run.calc",
-            "mode": 5,
-            "value": "rank",
-            "priority": null
-          },
-          {
-            "key": "system.movement.run.noncomFactor",
-            "mode": 4,
-            "value": "3",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.movement.run.calc",
+              "value": "rank",
+              "priority": null,
+              "type": "override",
+              "phase": "initial"
+            },
+            {
+              "key": "system.movement.run.noncomFactor",
+              "value": 3,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -11777,39 +11965,43 @@
         "name": "Health Damage Reduction 2",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.hsnCEEZan02fsZBy",
         "_id": "9cfacc0270f59b4b",
-        "changes": [
-          {
-            "key": "system.healthDamageReduction",
-            "mode": 4,
-            "value": "2",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.healthDamageReduction",
+              "value": 2,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -12020,7 +12212,9 @@
       "attackTarget": "",
       "attackKind": "",
       "attackEdgeMode": "",
-      "effect": "<p>Quando o personagem se depara com uma língua escrita desconhecida pela primeira vez, ele pode fazer um teste de ação de LOGIC vs. TN 13 para decifra-la. Se ele já conhece alguma outra versão da língua, ele tem uma vantagem. Em caso de sucesso, ele pode ler e escrever a língua. Em caso de sucesso Fantástico, ele pode ler e escrever permanentemente e nunca mais precisar fazer um teste para isso.</p>"
+      "effect": "<p>Quando o personagem se depara com uma língua escrita desconhecida pela primeira vez, ele pode fazer um teste de ação de LOGIC vs. TN 13 para decifra-la. Se ele já conhece alguma outra versão da língua, ele tem uma vantagem. Em caso de sucesso, ele pode ler e escrever a língua. Em caso de sucesso Fantástico, ele pode ler e escrever permanentemente e nunca mais precisar fazer um teste para isso.</p>",
+      "rollTargetNumber": 13,
+      "powerCheck": true
     },
     "effects": [],
     "flags": {
@@ -12135,7 +12329,7 @@
     "_id": "jFJq6U1i4B96hPnh",
     "name": "Call Animal 2",
     "type": "power",
-    "img": "systems/multiverse-d616/icons/super-powers.svg",
+    "img": "systems/multiverse-d616/icons/animal-control-tiger.png",
     "system": {
       "description": "<p>O personagem pode atrair um animal maior para perto de si.</p>",
       "quantity": 1,
@@ -12197,45 +12391,50 @@
         "name": "Ego Ability Modifiers +2",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.jQxFaFlCQFdLe6Ru",
         "_id": "a3832e3259c3831e",
-        "changes": [
-          {
-            "key": "system.abilities.ego.damageMultiplier",
-            "mode": 4,
-            "value": "2",
-            "priority": null
-          },
-          {
-            "key": "system.abilities.ego.noncom",
-            "mode": 4,
-            "value": "2",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.abilities.ego.damageMultiplier",
+              "value": 2,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            },
+            {
+              "key": "system.abilities.ego.noncom",
+              "value": 2,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -12416,51 +12615,64 @@
         "name": "Flight speed",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.kIOp1OxUy6vh0hXV",
         "_id": "8a3f551a15466854",
-        "changes": [
-          {
-            "key": "system.movement.flight.active",
-            "mode": 5,
-            "value": "true",
-            "priority": null
-          },
-          {
-            "key": "system.movement.flight.calc",
-            "mode": 5,
-            "value": "rank",
-            "priority": null
-          },
-          {
-            "key": "system.movement.flight.noncomFactor",
-            "mode": 4,
-            "value": "3",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.movement.flight.active",
+              "value": true,
+              "priority": null,
+              "type": "override",
+              "phase": "initial"
+            },
+            {
+              "key": "system.movement.flight.calc",
+              "value": "runspeed",
+              "priority": null,
+              "type": "override",
+              "phase": "initial"
+            },
+            {
+              "key": "system.movement.flight.calc",
+              "value": "rank",
+              "priority": null,
+              "type": "override",
+              "phase": "initial"
+            },
+            {
+              "key": "system.movement.flight.noncomFactor",
+              "value": 3,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -12537,39 +12749,43 @@
         "name": "Focus Damage Reduction 2",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.kmR7R6dAh8LBoSzC",
         "_id": "0eb5de0042154018",
-        "changes": [
-          {
-            "key": "system.focusDamageReduction",
-            "mode": 4,
-            "value": "2",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.focusDamageReduction",
+              "value": 2,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -12717,39 +12933,43 @@
         "name": "climb at runspeed",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.lPOjxlvu0CXXalJ1",
         "_id": "7020b501aa8a4625",
-        "changes": [
-          {
-            "key": "system.movement.climb.calc",
-            "mode": 5,
-            "value": "runspeed",
-            "priority": null
-          }
-        ],
         "description": "<p><span style=\"font-family:Roboto Condensed\">Climb movement speed is equal to regular (run) speed.</span></p>",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.movement.climb.calc",
+              "value": "runspeed",
+              "priority": null,
+              "type": "override",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -12775,7 +12995,7 @@
       "cost": "",
       "effect": "O personagem pode estender sua mente para sentir a presença de outros dentro de 100 espaços por rank. Isso informa sua localização e estado geral. Também pode identificar se eles têm superpoderes ou não. Se um ou mais alvos desejarem permanecer indetectáveis, o personagem deve fazer um teste de Logic contra a defesa de Vigilance de cada alvo. Se tiver sucesso, ele detecta o alvo. Em um sucesso Fantástico, ele também pode identificar a origem de quaisquer poderes que o alvo possua.",
       "ability": "log",
-      "attackTarget": "log",
+      "attackTarget": "vig",
       "quantity": 1,
       "attack": false,
       "formula": "{1d6,1dm,1d6}",
@@ -12783,7 +13003,8 @@
       "numbered": 0,
       "attackRange": 0,
       "attackMultiplier": 0,
-      "isElemental": false
+      "isElemental": false,
+      "powerCheck": true
     },
     "effects": [],
     "flags": {
@@ -13454,45 +13675,50 @@
         "name": "Sharpshooter 3",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.npV8Dk1lFzYww3mB",
         "_id": "aa1245a7368f2f56",
-        "changes": [
-          {
-            "key": "system.abilities.agl.damageMultiplier",
-            "mode": 4,
-            "value": "3",
-            "priority": null
-          },
-          {
-            "key": "system.abilities.agl.noncom",
-            "mode": 4,
-            "value": "3",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.abilities.agl.damageMultiplier",
+              "value": 3,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            },
+            {
+              "key": "system.abilities.agl.noncom",
+              "value": 3,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -13949,39 +14175,43 @@
         "name": "Focus Damage Reduction 1",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.qJAahZYu0b5RQUoJ",
         "_id": "3e7d7941450141ac",
-        "changes": [
-          {
-            "key": "system.focusDamageReduction",
-            "mode": 4,
-            "value": "1",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.focusDamageReduction",
+              "value": 1,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -14085,7 +14315,9 @@
       "attackTarget": "",
       "attackKind": "",
       "attackEdgeMode": "",
-      "effect": "<p>Quando o personagem se depara com uma língua desconhecida falada pela primeira vez, ele pode fazer um teste de ação de Lógica vs. TN 13 para decifrá-la. Se ele já conhece alguma outra versão da língua, ele tem uma vantagem. Em um sucesso, ele entende e pode falar a língua. Em um sucesso Fantástico, ele a entende permanentemente e pode falá-la, sem nunca mais precisar fazer um teste para isso.</p>"
+      "effect": "<p>Quando o personagem se depara com uma língua desconhecida falada pela primeira vez, ele pode fazer um teste de ação de Lógica vs. TN 13 para decifrá-la. Se ele já conhece alguma outra versão da língua, ele tem uma vantagem. Em um sucesso, ele entende e pode falar a língua. Em um sucesso Fantástico, ele a entende permanentemente e pode falá-la, sem nunca mais precisar fazer um teste para isso.</p>",
+      "rollTargetNumber": 13,
+      "powerCheck": true
     },
     "effects": [],
     "flags": {
@@ -14161,39 +14393,43 @@
         "name": "Focus Damage Reduction 4",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.s1RvyuAo0EEJON2X",
         "_id": "c0ec1a1711494d35",
-        "changes": [
-          {
-            "key": "system.focusDamageReduction",
-            "mode": 4,
-            "value": "4",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.focusDamageReduction",
+              "value": 4,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -14266,39 +14502,43 @@
         "name": "Health Damage Reduction 1",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.t5xTGiK55gOYF9BL",
         "_id": "920d1982af6b5044",
-        "changes": [
-          {
-            "key": "system.healthDamageReduction",
-            "mode": 4,
-            "value": "1",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": false,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.healthDamageReduction",
+              "value": 1,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -14405,39 +14645,43 @@
         "name": "Health Damage Reduction 2",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.tdZP26lpAxILt7kG",
         "_id": "fb2UpgradeAE0001",
-        "changes": [
-          {
-            "key": "system.healthDamageReduction",
-            "mode": 4,
-            "value": "2",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.healthDamageReduction",
+              "value": 2,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -14702,7 +14946,7 @@
     "system": {
       "description": "O personagem fica ainda maior!",
       "powerSet": "Resize",
-      "prerequisites": "",
+      "prerequisites": "Grow 1",
       "action": "Standard or reaction",
       "trigger": "O personagem é atacado.",
       "duration": "Permanent",
@@ -14736,12 +14980,12 @@
       "description": "<p>O personagem tem movimentos incrivelmente rápidos.</p>",
       "powerSet": "Super-Speed",
       "prerequisites": "Rank 4",
-      "action": "Reaction",
+      "action": "Permanent",
       "trigger": "",
       "duration": "Permanent",
       "range": "",
       "cost": "",
-      "effect": "<p>O personagem ganha uma ação padrão extra e uma reação extra a cada turno. Além disso, ele pode transformar seu dado Marvel em um sucesso fantástico ao fazer um teste de iniciativa.</p>",
+      "effect": "<p>Uma vez por rodada, o personagem pode usar uma ação padrão como reação ou uma reação como ação padrão. Além disso, pode transformar seu dado Marvel em um sucesso fantástico ao fazer um teste de iniciativa.</p>",
       "quantity": 1,
       "ability": "",
       "attack": false,
@@ -14865,45 +15109,50 @@
         "name": "Sharpshooter 4",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.vvAff82Tqkg2SS1q",
         "_id": "970b4ccba31eb80c",
-        "changes": [
-          {
-            "key": "system.abilities.agl.damageMultiplier",
-            "mode": 4,
-            "value": "4",
-            "priority": null
-          },
-          {
-            "key": "system.abilities.agl.noncom",
-            "mode": 4,
-            "value": "4",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.abilities.agl.damageMultiplier",
+              "value": 4,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            },
+            {
+              "key": "system.abilities.agl.noncom",
+              "value": 4,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -15015,45 +15264,50 @@
         "name": "Logic Damage Multiplier +3",
         "img": "icons/svg/aura.svg",
         "duration": {
-          "startTime": null,
-          "seconds": null,
-          "combat": null,
-          "rounds": null,
-          "turns": null,
-          "startRound": null,
-          "startTurn": null
+          "value": null,
+          "units": "seconds",
+          "expiry": null,
+          "expired": false
         },
         "disabled": false,
         "origin": "Item.w2wEPeluup9C303u",
         "_id": "a7984afdfb7a3dfb",
-        "changes": [
-          {
-            "key": "system.abilities.log.damageMultiplier",
-            "mode": 4,
-            "value": "3",
-            "priority": null
-          },
-          {
-            "key": "system.abilities.log.noncom",
-            "mode": 4,
-            "value": "3",
-            "priority": null
-          }
-        ],
         "description": "",
         "transfer": true,
         "statuses": [],
         "flags": {},
         "tint": "#ffffff",
         "_stats": {
-          "coreVersion": "13.351",
+          "coreVersion": "14.365",
           "systemId": "multiverse-d616",
-          "systemVersion": "0.1.60",
-          "lastModifiedBy": null
+          "systemVersion": "0.1.83",
+          "lastModifiedBy": null,
+          "createdTime": null,
+          "modifiedTime": null
         },
         "type": "base",
-        "system": {},
-        "sort": 0
+        "system": {
+          "changes": [
+            {
+              "key": "system.abilities.log.damageMultiplier",
+              "value": 3,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            },
+            {
+              "key": "system.abilities.log.noncom",
+              "value": 3,
+              "priority": null,
+              "type": "upgrade",
+              "phase": "initial"
+            }
+          ]
+        },
+        "sort": 0,
+        "start": null,
+        "showIcon": 1,
+        "folder": null
       }
     ],
     "flags": {
@@ -15961,5 +16215,71 @@
     },
     "effects": [],
     "flags": {}
+  },
+  {
+    "_id": "b5e31618c289761a",
+    "name": "Burrow",
+    "type": "power",
+    "img": "systems/multiverse-d616/icons/super-powers.svg",
+    "system": {
+      "description": "O personagem consegue abrir túneis pelo solo.",
+      "powerSet": "Super-Strength",
+      "prerequisites": "Rank 2",
+      "action": "",
+      "trigger": "",
+      "duration": "Permanent",
+      "range": "",
+      "cost": "",
+      "effect": "Concede o modo de movimento Escavação, com velocidade igual à de Corrida. Permite atravessar terra e concreto sem reforço ou blindagem.",
+      "numbered": 0,
+      "quantity": 1,
+      "ability": "",
+      "attack": false,
+      "formula": "{1d6,1dm,1d6}",
+      "modifiers": [],
+      "attackRange": 0,
+      "attackMultiplier": 0,
+      "isElemental": false
+    },
+    "effects": [],
+    "flags": {
+      "multiverse-d616": {
+        "sourceBook": "Godzilla Sourcebook",
+        "sourcePage": 35
+      }
+    }
+  },
+  {
+    "_id": "c3433cced7e31f9a",
+    "name": "Restoring Factor",
+    "type": "power",
+    "img": "systems/multiverse-d616/icons/super-powers.svg",
+    "system": {
+      "description": "O personagem recupera Focus rapidamente.",
+      "powerSet": "Basic",
+      "prerequisites": "",
+      "action": "",
+      "trigger": "",
+      "duration": "Permanent",
+      "range": "",
+      "cost": "",
+      "effect": "Ao terminar seu turno, recupera Focus igual à sua Vigilance, limitado ao máximo. A recuperação também ocorre fora de combate.",
+      "quantity": 1,
+      "ability": "",
+      "attack": false,
+      "formula": "{1d6,1dm,1d6}",
+      "modifiers": [],
+      "numbered": 0,
+      "attackRange": 0,
+      "attackMultiplier": 0,
+      "isElemental": false
+    },
+    "effects": [],
+    "flags": {
+      "multiverse-d616": {
+        "sourceBook": "Godzilla Sourcebook",
+        "sourcePage": 35
+      }
+    }
   }
 ]

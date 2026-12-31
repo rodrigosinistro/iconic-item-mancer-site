@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {makeCatalog,newDraft,normalizeDraft,createFoundryItem,importItem,safeImage,itemDescription,randomId,WEB_ID} from '../docs/lib/web-core.mjs';
-import {draftFromItem,totals,validateDraft} from '../docs/lib/rules.mjs';
+import {makeCatalog,newDraft,normalizeDraft,createFoundryItem,importItem,safeImage,itemDescription,randomId,WEB_ID,WEB_VERSION,SYSTEM_VERSION} from '../docs/lib/web-core.mjs';
+import {draftFromItem,totals,validateDraft,ELEMENTS,powerElement,powerDisplayName,PLASMA_NOTICE} from '../docs/lib/rules.mjs';
 const data=await Promise.all(['powers','origins','restrictions','special-powers'].map(async n=>JSON.parse(await readFile(new URL(`../docs/data/${n}.json`,import.meta.url),'utf8'))));
 const catalog=makeCatalog(...data);
 let next=0;const randomID=()=>`webtest${String(next++).padStart(9,'0')}`;
@@ -10,8 +10,8 @@ const power=name=>catalog.powers.find(p=>p.name===name);
 function ready(type='weapon') {const d=newDraft();Object.assign(d,{name:'Égide de teste',description:'Proteção & história <marcante>.',itemType:type,originUuid:catalog.origins.find(o=>o.name==='High Tech').uuid,regularPowerUuids:[power('Sturdy 2').uuid],specialPowerIds:['bandaging'],restrictions:[{id:'unattached-carried',value:''}]});return d;}
 
 test('real catalogs load with unique canonical IDs and complete Power snapshots',()=>{
- assert.equal(catalog.powers.length,398);assert.equal(catalog.origins.length,40);assert.equal(catalog.restrictions.length,39);assert.equal(catalog.specials.length,30);
- assert.equal(new Set(catalog.powers.map(p=>p.uuid)).size,398);
+ assert.equal(catalog.powers.length,400);assert.equal(catalog.origins.length,41);assert.equal(catalog.restrictions.length,39);assert.equal(catalog.specials.length,30);
+ assert.equal(new Set(catalog.powers.map(p=>p.uuid)).size,400);
  for(const p of catalog.powers){assert.ok(p.source.system);assert.equal(p.source.type,'power');assert.ok(p.uuid.startsWith('Compendium.multiverse-d616.powers.Item.'));}
 });
 test('export round-trips through the module adapter and web importer with equal costs and settings',()=>{
@@ -61,4 +61,84 @@ test('image sources and restored visuals reject active content and malformed val
 test('default IDs work without requiring the secure-origin randomUUID API',()=>{
  const ids=Array.from({length:30},()=>randomId());assert.equal(new Set(ids).size,30);assert.ok(ids.every(id=>/^[A-Za-z0-9]{16}$/.test(id)));
  const doc=createFoundryItem(ready(),catalog);assert.ok(doc.flags['multiverse-d616'].attachedPowers.every(p=>/^[A-Za-z0-9]{16}$/.test(p.id)));
+});
+
+test('v1.1.0 catalog metadata and verified D616 v0.3.17 prerequisites are consistent',async()=>{
+ const meta=JSON.parse(await readFile(new URL('../docs/data/catalog-meta.json',import.meta.url),'utf8'));
+ assert.equal(WEB_VERSION,'1.1.0');assert.equal(SYSTEM_VERSION,'0.3.17');
+ assert.equal(meta.siteVersion,WEB_VERSION);assert.equal(meta.systemVersion,SYSTEM_VERSION);
+ for(const [name,count] of Object.entries(meta.counts))assert.equal(catalog[name].length,count);
+ for(const [name,rank] of [['Burrow','Rank 2'],['Energy Absorption','Rank 4'],['Blazing Fast Fists','Rank 2'],['Grow 2','Grow 1'],['Return Fire','Suppressive Fire, Rank 2'],['Speed Run 2','Speed Run 1, Rank 3']]) assert.equal(power(name).prerequisites,rank);
+ for(const p of catalog.powers.filter(p=>p.name==='Do This All Day'))assert.equal(p.prerequisites,'Rank 2');
+ assert.equal(power('Restoring Factor').powerSet,'Basic');
+ assert.equal(power('Burrow').powerSet,'Super-Strength');
+ assert.equal(power('Burrow').source.system.duration,'Permanent');
+ assert.equal(power('Restoring Factor').source.system.duration,'Permanent');
+ assert.equal(power('Lightning Actions').prerequisites,'Rank 4');
+ assert.ok(catalog.origins.some(o=>o.name==='Animal'));
+});
+
+test('Godzilla permanent powers are independent snapshots, one pick each',()=>{
+ const d=ready('item');d.regularPowerUuids=[power('Burrow').uuid,power('Restoring Factor').uuid];d.specialPowerIds=[];d.restrictions=[];
+ const doc=createFoundryItem(d,catalog,{randomID});
+ assert.equal(doc.flags.exportSource.systemVersion,'0.3.17');
+ assert.equal(doc.flags[WEB_ID].version,'1.1.0');
+ assert.equal(doc.flags['iconic-item-mancer'].moduleVersion,'2.0.8');
+ assert.deepEqual(totals(d,catalog),{powerPicks:2,restrictionCount:0,powerValue:2});
+ const attached=doc.flags['multiverse-d616'].attachedPowers;
+ for(const name of ['Burrow','Restoring Factor']){
+  const p=power(name),entry=attached.find(e=>e.name===name);
+  assert.equal(entry.sourceUuid,p.uuid);assert.equal(entry.data.type,'power');
+  assert.deepEqual(entry.data.system,p.source.system);assert.deepEqual(entry.data.flags,p.source.flags);
+ }
+});
+
+test('Gravity and Plasma are separate per-power choices recorded in native snapshot data',()=>{
+ assert.equal(Object.keys(ELEMENTS).length,17);assert.equal(ELEMENTS.plants,'Plants');
+ const d=ready('item'),burst=power('Elemental Burst'),blast=power('Elemental Blast');
+ d.regularPowerUuids=[burst.uuid,blast.uuid];d.specialPowerIds=[];
+ d.powerElements={[burst.uuid]:'gravity',[blast.uuid]:'plasma'};
+ const before=totals(d,catalog);
+ const doc=createFoundryItem(d,catalog,{randomID});
+ const a=doc.flags['multiverse-d616'].attachedPowers;
+ assert.equal(a.find(e=>e.sourceUuid===burst.uuid).data.system.element,'gravity');
+ assert.equal(a.find(e=>e.sourceUuid===blast.uuid).data.system.element,'plasma');
+ assert.equal(burst.source.system.element,'');assert.equal(blast.source.system.element,'');
+ assert.deepEqual(totals(d,catalog),before);
+ assert.ok(doc.system.description.includes('Elemental Burst (Gravity)'));
+ assert.ok(doc.system.description.includes('Elemental Blast (Plasma)'));
+ assert.ok(doc.system.description.includes('Weakness: Cadmium'));
+ assert.ok(validateDraft(d,catalog).warnings.includes(PLASMA_NOTICE));
+ assert.ok(a.every(e=>e.data.type==='power'));
+});
+
+test('reimported element choices and customized snapshots are preserved, explicit inherit only changes that copy',()=>{
+ const d=ready('item'),p=power('Elemental Burst');
+ d.regularPowerUuids=[p.uuid];d.specialPowerIds=[];d.powerElements={[p.uuid]:'plasma'};
+ const old=createFoundryItem(d,catalog,{randomID});
+ const entry=old.flags['multiverse-d616'].attachedPowers[0];
+ entry.data.system.cost='99';entry.data.system.effect='Personalizado';
+ const {draft,catalog:extended,document}=importItem(old,catalog);
+ const imported=extended.powers.find(x=>x.uuid===p.uuid);
+ assert.equal(powerElement(draft,imported),'plasma');assert.equal(powerDisplayName(draft,imported),'Elemental Burst (Plasma)');
+ assert.equal(imported.source.system.effect,'Personalizado');
+ let out=createFoundryItem(draft,extended,{randomID,existingDocument:document});
+ assert.deepEqual(out.flags['multiverse-d616'].attachedPowers,old.flags['multiverse-d616'].attachedPowers);
+ draft.powerElements[p.uuid]='';
+ out=createFoundryItem(draft,extended,{randomID,existingDocument:document});
+ const next=out.flags['multiverse-d616'].attachedPowers[0];
+ assert.equal(next.id,entry.id);assert.equal(next.data.system.element,'');
+ assert.equal(next.data.system.cost,'99');assert.equal(next.data.system.effect,'Personalizado');
+ assert.equal(entry.data.system.element,'plasma');
+ assert.ok(!out.system.description.includes('Weakness: Cadmium'));
+});
+
+test('older drafts retain selection and normalize only valid explicitly selected element choices',()=>{
+ const p=power('Elemental Burst'),q=power('Elemental Blast');
+ const old=normalizeDraft({name:'Legado',regularPowerUuids:[p.uuid]});
+ assert.deepEqual(old.powerElements,{});
+ const raw={name:'Legado',regularPowerUuids:[p.uuid,q.uuid],powerElements:{[p.uuid]:'gravity',[q.uuid]:'fake','Item.notselected':'plasma'}};
+ assert.deepEqual(normalizeDraft(raw).powerElements,{[p.uuid]:'gravity'});
+ const d=ready('item');d.regularPowerUuids=[p.uuid];d.powerElements={[p.uuid]:'fake'};
+ assert.throws(()=>createFoundryItem(d,catalog,{randomID}),/Elemento inválido/);
 });

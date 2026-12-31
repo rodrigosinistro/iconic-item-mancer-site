@@ -1,25 +1,29 @@
 {
-  "siteVersion": "1.0.1",
+  "siteVersion": "1.1.0",
   "moduleVersion": "2.0.8",
-  "systemVersion": "0.2.99",
-  "retrievedOn": "2026-10-29",
+  "systemVersion": "0.3.17",
+  "retrievedOn": "2026-12-31",
   "sources": {
     "powers": {
-      "repository": "rodrigosinistro/multiverse-D616",
-      "path": "apps/charactermancer/data/powers.json",
-      "blobSha": "77ee92c4defd517d5af11d2cac71ed5a58736b9b"
+      "systemVersion": "0.3.17",
+      "archive": "multiverse-d616-v0.3.17(1).zip",
+      "archiveSha256": "a7f17dfc3b44b6915d40fe50afbd665d2a17cc97371751fc3e85adeee82a7246",
+      "pack": "packs/mmc-powers-v0186",
+      "projection": "canonical compendium records"
     },
     "origins": {
-      "repository": "rodrigosinistro/multiverse-D616",
-      "path": "apps/charactermancer/data/origins.json",
-      "blobSha": "6fefd2dd4c1fe36003a8157538a4a60a16f697b9"
+      "systemVersion": "0.3.17",
+      "archive": "multiverse-d616-v0.3.17(1).zip",
+      "archiveSha256": "a7f17dfc3b44b6915d40fe50afbd665d2a17cc97371751fc3e85adeee82a7246",
+      "pack": "packs/mmc-origins-v0186",
+      "projection": "canonical compendium records"
     },
     "restrictions": "iconic-item-mancer-v2.0.8(1).zip/data/restrictions.json",
     "specials": "iconic-item-mancer-v2.0.8(1).zip/data/special-powers.json"
   },
   "counts": {
-    "powers": 398,
-    "origins": 40,
+    "powers": 400,
+    "origins": 41,
     "restrictions": 39,
     "specials": 30
   },
@@ -31,5 +35,9 @@
       "styles/styles.css",
       "styles/skin-iconic.css"
     ]
+  },
+  "elements": {
+    "source": "multiverse-d616.mjs / MULTIVERSE_D616.elements",
+    "count": 17
   }
 }

@@ -1,13 +1,13 @@
 import {
   VERSION, MODULE_ID, SYSTEM_ID, defaultDraft, clone, escapeHTML as esc,
   powerPickCost, selectedEntries, totals, validateDraft, weaponSystem, gearSystem,
-  draftFromItem, reconcileAttachedPowers
-} from './rules.mjs';
+  draftFromItem, reconcileAttachedPowers, isElementalPower, isElementChoice, powerElement, powerDisplayName, PLASMA_NOTICE
+} from './rules.mjs?v=1.1.0';
 import {reconcileSpecialPowerSnapshots} from './special-attached-powers.mjs';
 
-export const WEB_VERSION = '1.0.1';
+export const WEB_VERSION = '1.1.0';
 export const WEB_ID = 'iconic-item-mancer-web';
-export const SYSTEM_VERSION = '0.2.99';
+export const SYSTEM_VERSION = '0.3.17';
 export function randomId(length=16) {
   const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
   const values=new Uint8Array(length);
@@ -31,6 +31,10 @@ export function normalizeDraft(value) {
   if (['weapon','item'].includes(value.itemType)) base.itemType = value.itemType;
   base.narratorOverride = value.narratorOverride === true;
   for (const key of ['regularPowerUuids','specialPowerIds']) base[key] = [...new Set((Array.isArray(value[key]) ? value[key] : []).filter(v => typeof v === 'string'))];
+  // Only explicit, known element choices for selected powers enter the draft.
+  // A blank value explicitly inherits the bearer's element.
+  base.powerElements=Object.fromEntries(Object.entries(value.powerElements||{}).filter(([uuid,element])=>
+    base.regularPowerUuids.includes(uuid) && isElementChoice(element)));
   base.restrictions = (Array.isArray(value.restrictions) ? value.restrictions : []).filter(v => v && typeof v.id === 'string').map(v => ({id:v.id,value:String(v.value ?? '')}));
   for (const key of ['specialConfig','reliance','weaponDetails','visual']) {
     for (const prop of Object.keys(base[key])) if (value[key] && ['string','number'].includes(typeof value[key][prop])) base[key][prop] = value[key][prop];
@@ -61,10 +65,20 @@ export function extendedCatalog(base, document) {
   if(!f) return result;
   if(f.origin?.uuid && !result.origins.some(o=>o.uuid===f.origin.uuid)) result.origins.push({...f.origin,description:'Origem preservada do item importado.'});
   for(const power of f.powers?.regular||[]) {
-    if(result.powers.some(p=>p.uuid===power.uuid)) continue;
+    const index=result.powers.findIndex(p=>p.uuid===power.uuid);
     const snapshot=(document.flags?.[SYSTEM_ID]?.attachedPowers||[]).find(p=>p.sourceUuid===power.uuid);
-    if(!snapshot?.data) throw new Error(`O poder ${power.name || power.uuid} não possui uma cópia no arquivo importado.`);
-    result.powers.push({...power,description:snapshot.data.system?.description||'',source:clone(snapshot.data)});
+    if(!snapshot?.data){
+      if(index>=0)continue;
+      throw new Error(`O poder ${power.name || power.uuid} não possui uma cópia no arquivo importado.`);
+    }
+    // Imported items keep their independent snapshot rather than silently
+    // taking the rules of a new compendium entry. Present that same snapshot.
+    const source=clone(snapshot.data),system=source.system||{};
+    const entry={...(index>=0?result.powers[index]:power),
+      name:source.name||power.name, powerSet:system.powerSet||power.powerSet||'Basic',
+      description:system.description||'', prerequisites:system.prerequisites||'',cost:system.cost||'',
+      source};
+    if(index>=0)result.powers[index]=entry;else result.powers.push(entry);
   }
   return result;
 }
@@ -89,7 +103,7 @@ export function configSummary(power,draft,catalog) {
 }
 export function itemDescription(draft,catalog) {
   const s=selectedEntries(draft,catalog),t=totals(draft,catalog);
-  return `<section><h2>Iconic Item</h2><p>${esc(draft.description).replaceAll('\n','<br>')}</p><p><b>Origem:</b> ${esc(s.origin?.name||'—')}</p><h3>Poderes</h3><ul>${s.powers.map(p=>`<li><b>${esc(p.name)}</b> — ${powerPickCost(p)} pick(s)</li>`).join('')}${s.specials.map(p=>`<li><b>${esc(p.namePtBR||p.name)}</b>${configSummary(p,draft,catalog)?` — ${esc(configSummary(p,draft,catalog))}`:''}<p>${esc(p.effectPtBR||p.descriptionPtBR||p.description)}</p></li>`).join('')}</ul>${draft.itemType==='weapon'?`<h3>Arma</h3><p>Melee: ${esc(draft.weaponDetails.meleeRange)} / DM ${Number(draft.weaponDetails.meleeDamageMultiplierBonus)||0}<br>Agility: ${esc(draft.weaponDetails.agilityRange)} / DM ${Number(draft.weaponDetails.agilityDamageMultiplierBonus)||0}</p>`:''}<h3>Restrições</h3><ul>${s.restrictions.map(r=>`<li><b>${esc(r.namePtBR||r.name)}</b>${r.value?`: ${esc(r.value)}`:''}</li>`).join('')||'<li>Nenhuma.</li>'}</ul>${draft.reliance.type!=='none'?`<p><b>${draft.reliance.type==='tech'?'Tech Reliance':'Magic Item Reliance'}:</b> ${esc(draft.reliance.affected||'Conforme o Narrador')}</p>`:''}<hr><p><b>Power Picks:</b> ${t.powerPicks} · <b>Restrições:</b> ${t.restrictionCount} · <b>Power Value:</b> ${t.powerValue}</p></section>`;
+  return `<section><h2>Iconic Item</h2><p>${esc(draft.description).replaceAll('\n','<br>')}</p><p><b>Origem:</b> ${esc(s.origin?.name||'—')}</p><h3>Poderes</h3><ul>${s.powers.map(p=>`<li><b>${esc(powerDisplayName(draft,p))}</b> — ${powerPickCost(p)} pick(s)</li>`).join('')}${s.specials.map(p=>`<li><b>${esc(p.namePtBR||p.name)}</b>${configSummary(p,draft,catalog)?` — ${esc(configSummary(p,draft,catalog))}`:''}<p>${esc(p.effectPtBR||p.descriptionPtBR||p.description)}</p></li>`).join('')}</ul>${s.powers.some(p=>isElementalPower(p)&&powerElement(draft,p)==='plasma')?`<p>${esc(PLASMA_NOTICE)}</p>`:''}${draft.itemType==='weapon'?`<h3>Arma</h3><p>Melee: ${esc(draft.weaponDetails.meleeRange)} / DM ${Number(draft.weaponDetails.meleeDamageMultiplierBonus)||0}<br>Agility: ${esc(draft.weaponDetails.agilityRange)} / DM ${Number(draft.weaponDetails.agilityDamageMultiplierBonus)||0}</p>`:''}<h3>Restrições</h3><ul>${s.restrictions.map(r=>`<li><b>${esc(r.namePtBR||r.name)}</b>${r.value?`: ${esc(r.value)}`:''}</li>`).join('')||'<li>Nenhuma.</li>'}</ul>${draft.reliance.type!=='none'?`<p><b>${draft.reliance.type==='tech'?'Tech Reliance':'Magic Item Reliance'}:</b> ${esc(draft.reliance.affected||'Conforme o Narrador')}</p>`:''}<hr><p><b>Power Picks:</b> ${t.powerPicks} · <b>Restrições:</b> ${t.restrictionCount} · <b>Power Value:</b> ${t.powerValue}</p></section>`;
 }
 export function createFoundryItem(draft,catalog,{randomID,existingDocument=null,validate=true}={}) {
   randomID ||= randomId;
@@ -98,6 +112,13 @@ export function createFoundryItem(draft,catalog,{randomID,existingDocument=null,
   const s=selectedEntries(draft,catalog),t=totals(draft,catalog),previous=existingDocument?.flags?.[MODULE_ID]||{};
   const documents=new Map(s.powers.map(p=>[p.uuid,{...p.source,uuid:p.uuid}]));
   const regular=reconcileAttachedPowers(existingDocument?.flags?.[SYSTEM_ID]?.attachedPowers||[],previous.managedPowerIds||[],draft.regularPowerUuids,documents,randomID);
+  for(const power of s.powers){
+    if(!isElementalPower(power)||!Object.hasOwn(draft.powerElements||{},power.uuid))continue;
+    const element=draft.powerElements[power.uuid];
+    if(!isElementChoice(element))throw new Error('Elemento inválido para '+power.name);
+    const entry=regular.list.find(e=>e.sourceUuid===power.uuid && regular.managedPowerIds.includes(e.id));
+    if(entry){entry.data.system??={};entry.data.system.element=element;}
+  }
   const special=reconcileSpecialPowerSnapshots(regular.list,s.specials,randomID);
   const flags={...clone(existingDocument?.flags||{}),
     [MODULE_ID]:{...clone(previous),schema:3,isIconicItem:true,moduleVersion:VERSION,
